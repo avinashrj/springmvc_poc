@@ -4,3 +4,12 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     email VARCHAR(100)
 );
+
+CREATE TABLE IF NOT EXISTS todos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(500),
+    completed BOOLEAN DEFAULT FALSE,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
