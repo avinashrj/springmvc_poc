@@ -9,7 +9,7 @@
   <version>0.0.1-SNAPSHOT</version>
   <packaging>war</packaging>
 
-  <name>springmvc-demo Maven Webapp</name>
+  <name>springmvc-demo</name>
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
@@ -69,13 +69,11 @@
     <version>5.3.30</version>
 </dependency>
 
-<!-- H2 Database -->
 <dependency>
     <groupId>com.h2database</groupId>
     <artifactId>h2</artifactId>
     <version>2.2.224</version>
 </dependency>
-
 <!-- Spring ORM -->
 <dependency>
     <groupId>org.springframework</groupId>

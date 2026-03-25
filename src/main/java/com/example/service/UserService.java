@@ -9,8 +9,6 @@ import org.springframework.stereotype.Service;
 
 @Service("userService")
 public class UserService implements UserDetailsService {
-    // rest of code stays same
-
 
     @Autowired
     private UserDao userDao;
@@ -19,6 +17,10 @@ public class UserService implements UserDetailsService {
     private PasswordEncoder passwordEncoder;
 
     public void register(User user) {
+        User existing = userDao.findByUsername(user.getUsername());
+        if (existing != null) {
+            throw new RuntimeException("Username already exists");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userDao.save(user);
     }
@@ -26,7 +28,9 @@ public class UserService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userDao.findByUsername(username);
-        if (user == null) throw new UsernameNotFoundException("User not found");
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found: " + username);
+        }
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
                 .password(user.getPassword())

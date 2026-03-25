@@ -1,8 +1,11 @@
 package com.example.controller;
 
+import com.example.model.Todo;
 import com.example.model.User;
+import com.example.service.TodoService;
 import com.example.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +40,6 @@ public class AuthController {
 
     @GetMapping("/dashboard")
     public String dashboard() {
-        return "dashboard";
+        return "redirect:/todos";
     }
 }
